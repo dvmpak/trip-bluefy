@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="referrer" content="no-referrer"/><title>TRIP · Bluefy 목적지 전송</title><style>body{margin:0;padding:12px;background:#edf1f4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172231}p{margin:0}*{box-sizing:border-box}.text-small{font-size:12px}</style></head><body>
+<div id="iphone-ap-preview">
+  <style>
+    #iphone-ap-preview { color:var(--foreground); }
+    #iphone-ap-preview .ap-caption { margin-bottom:12px; }
+    #iphone-ap-preview .ap-phone { max-width:390px; margin:0 auto; background:#f3f5f7; color:#172231; border-radius:28px; overflow:hidden; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    #iphone-ap-preview .ap-system { background:#ffffff; padding:14px 22px 10px; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600; }
+    #iphone-ap-preview .ap-system-right { display:flex; gap:6px; align-items:center; }
+    #iphone-ap-preview .ap-system svg { width:16px; height:16px; }
+    #iphone-ap-preview .ap-browser { background:#ffffff; padding:0 14px 12px; }
+    #iphone-ap-preview .ap-url { display:flex; justify-content:space-between; align-items:center; background:#eef1f4; border-radius:12px; padding:10px 12px; font-size:13px; color:#536070; }
+    #iphone-ap-preview .ap-url svg { width:16px; height:16px; }
+    #iphone-ap-preview .ap-brand { background:#10212e; color:#fff; padding:22px 22px 20px; }
+    #iphone-ap-preview .ap-brand-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    #iphone-ap-preview .ap-wordmark { font-size:15px; font-weight:700; letter-spacing:3px; }
+    #iphone-ap-preview .ap-local { font-size:11px; letter-spacing:.6px; color:#b9ccd8; }
+    #iphone-ap-preview .ap-brand h2 { font-size:27px; font-weight:650; line-height:1.25; margin:22px 0 6px; letter-spacing:-1px; }
+    #iphone-ap-preview .ap-brand p { font-size:13px; line-height:1.5; color:#b9ccd8; margin:0; }
+    #iphone-ap-preview .ap-state { display:flex; align-items:center; gap:6px; padding:6px 9px; border-radius:20px; background:#233c4c; color:#b5e9e7; font-size:11px; white-space:nowrap; }
+    #iphone-ap-preview .ap-dot { width:5px; height:5px; border-radius:50%; background:#5ed5be; }
+    #iphone-ap-preview .ap-main { padding:20px; }
+    #iphone-ap-preview .ap-panel { background:#ffffff; border-radius:19px; padding:18px; margin-bottom:14px; }
+    #iphone-ap-preview .ap-kicker { font-size:11px; font-weight:650; color:#687786; letter-spacing:.6px; margin:0 0 12px; }
+    #iphone-ap-preview .ap-panel h3 { font-size:18px; font-weight:650; letter-spacing:-.5px; margin:0 0 8px; }
+    #iphone-ap-preview .ap-body { font-size:13px; line-height:1.6; color:#62707d; margin:0; }
+    #iphone-ap-preview .ap-segments { display:flex; gap:4px; background:#edf1f4; border-radius:11px; padding:4px; margin-bottom:18px; }
+    #iphone-ap-preview button { font-family:inherit; cursor:var(--cursor-interaction,pointer); }
+    #iphone-ap-preview .ap-segment { flex:1; border:0; background:transparent; color:#6d7a86; padding:10px 6px; border-radius:8px; font-size:13px; min-height:44px; }
+    #iphone-ap-preview .ap-segment[aria-pressed=true] { background:#fff; color:#142a38; box-shadow:0 1px 4px #11263814; font-weight:600; }
+    #iphone-ap-preview .ap-label { display:block; font-size:12px; font-weight:600; color:#445260; margin-bottom:15px; }
+    #iphone-ap-preview .ap-input { display:block; box-sizing:border-box; width:100%; margin-top:7px; padding:13px 12px; min-height:48px; font-family:inherit; font-size:16px; line-height:1.35; border:1px solid #d9e1e7; border-radius:11px; background:#fafcfd; color:#122737; }
+    #iphone-ap-preview .ap-input::placeholder { color:#8c99a5; }
+    #iphone-ap-preview .ap-help { font-size:12px; line-height:1.5; margin:-7px 0 17px; color:#788692; overflow-wrap:anywhere; }
+    #iphone-ap-preview .ap-button { display:flex; justify-content:center; align-items:center; gap:8px; width:100%; min-height:48px; padding:12px; border:0; border-radius:12px; background:#132d3c; color:#fff; font-size:15px; font-weight:600; }
+    #iphone-ap-preview .ap-button svg { width:18px; height:18px; }
+    #iphone-ap-preview .ap-secondary { background:#edf3f6; color:#244658; }
+    #iphone-ap-preview .ap-result { margin:12px 0 0; font-size:13px; line-height:1.5; color:#146755; overflow-wrap:anywhere; }
+    #iphone-ap-preview .ap-result[data-error=true] { color:#ae3434; }
+    #iphone-ap-preview .ap-target-row { display:flex; gap:12px; align-items:center; }
+    #iphone-ap-preview .ap-target-icon { width:40px; height:40px; border-radius:13px; background:#e4f2f1; color:#267a79; display:flex; justify-content:center; align-items:center; flex-shrink:0; }
+    #iphone-ap-preview .ap-target-icon svg { width:20px; height:20px; }
+    #iphone-ap-preview .ap-target-name { font-size:15px; font-weight:600; overflow-wrap:anywhere; margin:0 0 5px; }
+    #iphone-ap-preview .ap-coordinates { color:#758390; font-size:12px; line-height:1.5; overflow-wrap:anywhere; margin:0; }
+    #iphone-ap-preview .ap-target-meta { margin-top:16px; padding-top:14px; border-top:1px solid #edf1f3; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:#657985; }
+    #iphone-ap-preview .ap-clear { border:0; background:transparent; color:#657985; padding:8px 0 8px 12px; min-height:44px; font-size:12px; }
+    #iphone-ap-preview .ap-footnote { margin:4px 6px 0; color:#82909a; font-size:12px; line-height:1.6; text-align:center; }
+    #iphone-ap-preview .ap-nav { display:flex; padding:9px 14px 7px; background:#fff; border-top:1px solid #e7ecf0; }
+    #iphone-ap-preview .ap-tab { border:0; background:transparent; flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px; color:#8996a1; font-size:11px; min-height:52px; }
+    #iphone-ap-preview .ap-tab svg { width:20px; height:20px; }
+    #iphone-ap-preview .ap-tab[aria-selected=true] { color:#153648; font-weight:650; }
+    #iphone-ap-preview .ap-home { height:5px; width:110px; background:#17232d; border-radius:6px; margin:8px auto 10px; }
+    #iphone-ap-preview .ap-bottom { background:#fff; padding-top:1px; padding-bottom:1px; }
+    #iphone-ap-preview .ap-step { display:flex; gap:12px; padding:14px 0; border-bottom:1px solid #eef2f4; }
+    #iphone-ap-preview .ap-step:last-child { border-bottom:0; }
+    #iphone-ap-preview .ap-number { flex-shrink:0; width:25px; height:25px; border-radius:50%; background:#eaf0f4; color:#34566b; font-size:12px; display:flex; justify-content:center; align-items:center; }
+    #iphone-ap-preview .ap-step strong { display:block; font-size:14px; margin:2px 0 5px; }
+    #iphone-ap-preview .ap-network { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:13px 0; }
+    #iphone-ap-preview .ap-network svg { width:20px; height:20px; color:#22837d; }
+    #iphone-ap-preview .ap-range { width:100%; accent-color:#244f63; margin-top:12px; }
+    #iphone-ap-preview .ap-setting { padding:13px 0; border-bottom:1px solid #edf1f4; }
+    #iphone-ap-preview .ap-setting:last-child { border-bottom:0; }
+    #iphone-ap-preview .ap-setting label { display:flex; justify-content:space-between; gap:10px; font-size:14px; }
+    #iphone-ap-preview .ap-setting input[type=checkbox] { width:20px; height:20px; accent-color:#244f63; }
+    #iphone-ap-preview [hidden] { display:none!important; }
+    #iphone-ap-preview .ap-button:disabled { opacity:.45; cursor:default; }
+    #iphone-ap-preview .ap-map-link { display:block; color:#245c79; font-size:13px; padding:8px 0 12px; }
+    #iphone-ap-preview .ap-choice-list { display:grid; gap:8px; }
+    #iphone-ap-preview .ap-choice { display:flex; align-items:center; gap:8px; min-height:44px; font-size:13px; line-height:1.5; overflow-wrap:anywhere; padding:8px 0; }
+    #iphone-ap-preview .ap-clear { white-space:nowrap; flex-shrink:0; }
+    #iphone-ap-preview .ap-target-icon:not(:has(svg)) { display:none; }
+    @media(max-width:360px) { #iphone-ap-preview .ap-main { padding:16px; } #iphone-ap-preview .ap-panel { padding:16px; } #iphone-ap-preview .ap-brand { padding:20px; } }
+  </style>
+  <p class="text-small ap-caption" data-ap="mode-label">Bluefy 목적지 전송 · 화면 미리보기</p>
+  <div class="ap-phone">
+    <div class="ap-system"><span>9:41</span><span class="ap-system-right"><i data-lucide="wifi" aria-hidden="true"></i><i data-lucide="battery-full" aria-hidden="true"></i></span></div>
+    <div class="ap-browser"><div class="ap-url"><span>Bluefy</span><span>TRIP · 목적지 전송</span><i data-lucide="bluetooth" aria-hidden="true"></i></div></div>
+    <header class="ap-brand"><div class="ap-brand-top"><span class="ap-wordmark">TRIP</span><span class="ap-state" data-ap="ble-state">BLE · 미연결</span></div><h2 data-ap="title">어디로 갈까요?</h2><p data-ap="subtitle">복사한 코드를 붙여넣고, 블루투스로 보내세요.</p></header>
+    <main class="ap-main">
+      <button type="button" class="ap-button ap-secondary" data-ap="connect" style="margin-bottom:16px">ESP32 블루투스 연결</button>
+      <section data-page="destination" aria-label="목적지 입력">
+        <div class="ap-panel">
+          <p class="ap-kicker">01 · 목적지 찾기</p>
+          <form data-ap="form">
+            <label class="ap-label"><span data-ap="input-label">Plus Code + 지역명</span><input class="ap-input" data-ap="input" placeholder="HR9P+Q2 서울특별시" maxlength="128" required autocomplete="off" spellcheck="false"/></label>
+            <p class="ap-help" data-ap="input-help">Google 지도에서 복사한 내용을 그대로 붙여넣으세요.<br/>전체 코드와 GPS 좌표도 입력할 수 있습니다.</p>
+            <label class="ap-label">장소 이름 <span style="font-weight:400;color:#8996a1">· 선택</span><input class="ap-input" data-ap="name" placeholder="예: 오늘의 캠핑장" maxlength="40" autocomplete="off"/></label>
+            <button class="ap-button" type="submit" data-ap="resolve"><i data-lucide="search" aria-hidden="true"></i>위치 확인</button>
+          </form>
+          <p class="ap-result" data-ap="feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="ap-panel">
+          <p class="ap-kicker">02 · 위치 확인 후 전송</p>
+          <div class="ap-target-row"><div class="ap-target-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div><div><p class="ap-target-name" data-ap="target-name">위치를 먼저 확인해 주세요</p><p class="ap-coordinates" data-ap="target-coordinates">전송 전에 목적지를 확인합니다.</p></div></div>
+          <div data-ap="candidates" class="ap-choice-list" aria-label="위치 후보"></div>
+          <p class="ap-coordinates" data-ap="target-address" style="margin-top:12px" hidden></p>
+          <div class="ap-target-meta"><span data-ap="target-meta">아직 전송하지 않았습니다.</span><button type="button" class="ap-clear" data-ap="clear" hidden>선택 취소</button></div>
+          <a data-ap="map-link" target="_blank" rel="noopener noreferrer" class="ap-map-link" hidden>Google 지도에서 위치 확인</a>
+          <p data-ap="google-credit" class="ap-coordinates" style="color:#5e5e5e" hidden>지역 검색: Photon · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 기여자</a></p>
+          <button class="ap-button" type="button" data-ap="send" style="margin-top:14px" disabled>이 목적지를 ESP32로 전송</button>
+          <p class="ap-result" data-ap="transfer" role="status" aria-live="polite">BLE 기기를 연결해 주세요.</p>
+        </div>
+        <p class="ap-footnote">목적지는 BLE로 전송합니다.<br/>신호등용 핫스팟 연결은 그대로 유지하세요.</p>
+      </section>
+      <section data-page="connection" aria-label="Bluefy 연결 안내" hidden>
+        <div class="ap-panel"><p class="ap-kicker">BLUEFY + BLUETOOTH</p><div class="ap-network"><strong data-ap="device-name">ESP32 TRIP</strong><i data-lucide="bluetooth" aria-hidden="true"></i></div><p class="ap-body">목적지 전송은 블루투스, 신호등 수신은 Wi-Fi 핫스팟을 사용합니다.</p></div>
+        <div class="ap-panel">
+          <div class="ap-step"><span class="ap-number">1</span><div><strong>Bluefy에서 제어 페이지 열기</strong><p class="ap-body">인터넷이 연결된 상태에서 이 페이지를 열고 블루투스 권한을 허용하세요.</p></div></div>
+          <div class="ap-step"><span class="ap-number">2</span><div><strong>ESP32 선택하기</strong><p class="ap-body">목적지 화면의 연결 버튼을 누르고 기기 목록에서 내 계기판을 선택하세요.</p></div></div>
+          <div class="ap-step"><span class="ap-number">3</span><div><strong>확인하고 전송</strong><p class="ap-body">코드와 지역명으로 위치를 확인한 뒤 전송하세요. 기기의 저장 응답을 받아야 완료됩니다.</p></div></div>
+        </div>
+        <button class="ap-button ap-secondary" type="button" data-ap="open-destination">목적지 화면 보기</button>
+        <p class="ap-footnote">아이폰 Chrome에서는 웹 BLE를 지원하지 않습니다.<br/>Bluefy를 사용하세요.</p>
+      </section>
+      <section data-page="settings" aria-label="기기 설정 미리보기" hidden>
+        <div class="ap-panel"><p class="ap-kicker">디스플레이 & 소리</p>
+          <div class="ap-setting"><label for="ap-brightness">화면 밝기<output data-ap="brightness-value">80%</output></label><input id="ap-brightness" class="ap-range" type="range" min="20" max="100" step="5" value="80" data-setting="brightness"/></div>
+          <div class="ap-setting"><label for="ap-volume">소리 크기<output data-ap="volume-value">60%</output></label><input id="ap-volume" class="ap-range" type="range" min="0" max="100" step="5" value="60" data-setting="volume"/></div>
+          <div class="ap-setting"><label for="ap-record">전원 켜면 자동 기록<input id="ap-record" type="checkbox" checked data-setting="autoRecord"/></label></div>
+        </div>
+        <div class="ap-panel"><p class="ap-kicker">설치 보정</p><h3>수준기 영점</h3><p class="ap-body">수평인 곳에 주차하고 장착을 마친 뒤 보정합니다.</p><button class="ap-button ap-secondary" style="margin-top:16px" type="button" data-ap="calibrate">영점 보정 미리보기</button></div>
+        <p class="ap-footnote" data-ap="settings-feedback" role="status" aria-live="polite">설정 조작은 이 시안 안에서만 반영됩니다.</p>
+      </section>
+    </main>
+    <nav class="ap-nav" aria-label="화면 선택"><button class="ap-tab" type="button" data-tab="connection" aria-selected="false"><i data-lucide="bluetooth" aria-hidden="true"></i>연결</button><button class="ap-tab" type="button" data-tab="destination" aria-selected="true"><i data-lucide="navigation" aria-hidden="true"></i>목적지</button><button class="ap-tab" type="button" data-tab="settings" aria-selected="false"><i data-lucide="settings-2" aria-hidden="true"></i>설정</button></nav>
+    <div class="ap-bottom"><div class="ap-home"></div></div>
+  </div>
+  <script>
+// Independent OLC implementation from the public specification; online regions from Photon/OSM.
+class ResolveError extends Error {constructor(message,status=422){super(message);this.status=status;}}
+const alphabet='23456789CFGHJMPQRVWX';
+const valid=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
+function parseShort(text){
+  if(typeof text!=='string'||text.length>128)throw new ResolveError('짧은 코드와 지역명을 128자 이내로 입력하세요.',400);
+  const match=text.trim().match(/^([23456789CFGHJMPQRVWX]{2}(?:[23456789CFGHJMPQRVWX]{2}){0,2}\+[23456789CFGHJMPQRVWX]{2,7})[\s,，]+(.+)$/i);
+  if(!match||!/[가-힣A-Za-z]/.test(match[2])||/[\x00-\x1f]/.test(match[2])||match[2].includes('://'))throw new ResolveError('짧은 코드 뒤에 지역명을 붙여 주세요. 예: HR9P+Q2 서울특별시',400);
+  const short=match[1].toUpperCase();if(8-short.indexOf('+')+short.replace('+','').length>15)throw new ResolveError('코드가 너무 깁니다.',400);
+  return [short,match[2].trim()];
+}
+function encodePrefix(latitude,longitude){
+  let lat=Math.min(latitude,90-1e-10)+90,lon=((longitude+180)%360+360)%360,result='';
+  for(const size of[20,1,.05,.0025]){const y=Math.min(19,Math.floor(lat/size+1e-9)),x=Math.min(19,Math.floor(lon/size+1e-9));result+=alphabet[y]+alphabet[x];lat-=y*size;lon-=x*size;}return result;
+}
+function decodeFull(code){
+  const digits=code.replace('+','');if(code.indexOf('+')!==8||digits.length<10||digits.length>15||[...digits].some(c=>!alphabet.includes(c))||alphabet.indexOf(digits[0])>=9||alphabet.indexOf(digits[1])>=18)throw new ResolveError('전체 코드 형식 오류');
+  let lat=-90,lon=-180,dy=20,dx=20;for(let i=0;i<10;i+=2){dy=dx=20/20**(i/2);lat+=alphabet.indexOf(digits[i])*dy;lon+=alphabet.indexOf(digits[i+1])*dx;}
+  for(const c of digits.slice(10)){dy/=5;dx/=4;const n=alphabet.indexOf(c);lat+=Math.floor(n/4)*dy;lon+=(n%4)*dx;}return {latitude:lat+dy/2,longitude:lon+dx/2,dy,dx};
+}
+function recoverNearest(short,latitude,longitude){
+  if(!valid(latitude,longitude))throw new ResolveError('지역 기준 좌표가 올바르지 않습니다.');
+  const missing=8-short.indexOf('+'),resolution=20**(2-missing/2);
+  const area=decodeFull(encodePrefix(latitude,longitude).slice(0,missing)+short);let lat=area.latitude,lon=area.longitude;
+  if(latitude+resolution/2<lat&&lat-resolution>=-90)lat-=resolution;else if(latitude-resolution/2>lat&&lat+resolution<=90)lat+=resolution;
+  if(longitude+resolution/2<lon)lon-=resolution;else if(longitude-resolution/2>lon)lon+=resolution;
+  lon=((lon+180)%360+360)%360-180;
+  const fullCode=encodePrefix(lat,lon).slice(0,missing)+short;
+  return {...decodeFull(fullCode),fullCode,resolution};
+}
+const normalize=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s,，.·()\-]/g,'').replace(/(특별자치도|특별자치시|특별시|광역시|도|시|군|구|읍|면|동)$/,'');
+const words=s=>String(s||'').split(/[\s,，]+/).filter(Boolean).map(normalize);
+function regionCandidates(short,locality,result){
+  if(!result||!Array.isArray(result.features))throw new ResolveError('지역 검색 서비스의 응답 형식이 올바르지 않습니다.',502);
+  const tokens=words(locality),out=[],seen=new Set();let tooBroad=false;
+  for(const feature of result.features.slice(0,10)){
+    const p=feature?.properties,point=feature?.geometry;if(!p||point?.type!=='Point'||!Array.isArray(point.coordinates)||point.coordinates.length<2)continue;
+    const [lon,lat]=point.coordinates;if(!valid(lat,lon)||String(p.countrycode).toUpperCase()!=='KR')continue;
+    // A fuzzy city query may also return town halls, hospitals, roads or shops.
+    if(!['city','county','state','district','locality'].includes(p.type)||!['place','boundary'].includes(p.osm_key))continue;
+    const path=[p.country,p.state,p.county,p.city,p.district,p.locality,p.name].filter(Boolean);
+    const nameWords=words(p.name),pathWords=path.flatMap(words);
+    if(!nameWords.length||!nameWords.every(token=>tokens.includes(token))||!tokens.every(token=>pathWords.includes(token)))continue;
+    const base=recoverNearest(short,lat,lon);let ys=[0,0],xs=[0,0];
+    const extent=p.extent;
+    if(Array.isArray(extent)&&extent.length===4&&extent.every(Number.isFinite)){
+      const [west,north,east,south]=extent;
+      if(!valid(south,west)||!valid(north,east)||south>north||west>east||lat<south||lat>north||lon<west||lon>east)continue;
+      ys=[Math.ceil((south-base.dy/2-base.latitude-1e-9)/base.resolution),Math.floor((north+base.dy/2-base.latitude+1e-9)/base.resolution)];
+      xs=[Math.ceil((west-base.dx/2-base.longitude-1e-9)/base.resolution),Math.floor((east+base.dx/2-base.longitude+1e-9)/base.resolution)];
+      const count=(ys[1]-ys[0]+1)*(xs[1]-xs[0]+1);if(count>12){tooBroad=true;continue;}if(count<=0)continue;
+    }else if(base.resolution<1){tooBroad=true;continue;}
+    const region=[...new Set(path)].join(' ');
+    for(let y=ys[0];y<=ys[1];y++)for(let x=xs[0];x<=xs[1];x++){
+      const latitude=base.latitude+y*base.resolution,longitude=base.longitude+x*base.resolution;if(!valid(latitude,longitude))continue;
+      const fullCode=encodePrefix(latitude,longitude).slice(0,8-short.indexOf('+'))+short;if(seen.has(fullCode))continue;seen.add(fullCode);
+      const area=decodeFull(fullCode);out.push({latitude:area.latitude,longitude:area.longitude,fullCode,name:locality+' 내 목적지',address:region+' · 지역 기준 복원',region:p.name,provider:'Photon / OpenStreetMap',referenceLatitude:lat,referenceLongitude:lon});
+    }
+  }
+  if(tooBroad||out.length>12)throw new ResolveError('지역 범위가 너무 넓습니다. 시·군·구 또는 읍·면·동을 추가해 주세요.');
+  if(!out.length)throw new ResolveError('지역명과 코드에 맞는 위치를 찾지 못했습니다. 지역명을 정확하고 구체적으로 입력하세요.');
+  return {candidates:out};
+}
+function createRegionResolver({clock=()=>Date.now(),minInterval=1500,cacheMs=600000}={}){
+  const cache=new Map();let lastRequest=-Infinity;
+  return async function resolveLocation(text,env={},upstream=fetch){
+    const [short,locality]=parseShort(text),cacheKey=locality.toLowerCase(),now=clock();let entry=cache.get(cacheKey),result;
+    if(entry&&now-entry.time<cacheMs)result=entry.result;
+    else{
+      if(now-lastRequest<minInterval)throw new ResolveError('지역 검색을 잠시 후 다시 눌러 주세요.',429);lastRequest=now;
+      const endpoint=new URL(env.PHOTON_ENDPOINT||'https://photon.komoot.io/api/');
+      if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password)throw new ResolveError('지역 검색 서버 설정을 확인하세요.',503);
+      endpoint.search=new URLSearchParams({q:locality,countrycode:'KR',limit:'5'}).toString();
+      if(!/[가-힣]/.test(locality))endpoint.searchParams.set('lang','en');
+      let response;try{response=await upstream(endpoint,{headers:{'User-Agent':'TripBluefy/1.1 (personal BLE destination controller)'},signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();const raw=await response.text();if(raw.length>1_000_000)throw Error();result=JSON.parse(raw);if(!result||!Array.isArray(result.features))throw Error();}catch{throw new ResolveError('지역 검색 서비스에 연결하지 못했습니다. 잠시 후 다시 시도하거나 전체 코드를 입력하세요.',502);}
+      if(cache.size>=64)cache.delete(cache.keys().next().value);cache.set(cacheKey,{time:now,result});
+    }
+    return regionCandidates(short,locality,result);
+  };
+}
+// Static HTTPS hosting (e.g. GitHub Pages): lookup goes directly to Photon, not a private backend.
+class DirectRegionResolver {
+  constructor(){this.lookup=createRegionResolver();}
+  async status(){return {onlineResolverConfigured:true,apiKeyRequired:false,provider:'Photon / OpenStreetMap'};}
+  async resolve(input){
+    const result=await this.lookup(input,{},(url,options)=>fetch(url,{signal:options.signal,mode:'cors',credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'}));
+    return result.candidates;
+  }
+}
+
+class BleDestination {
+  static service='c0740001-7e76-4b7a-9d63-e7b2b45a7710';
+  static command='c0740002-7e76-4b7a-9d63-e7b2b45a7710';
+  static response='c0740003-7e76-4b7a-9d63-e7b2b45a7710';
+  constructor(){this.device=null;this.pending=null;this.rx=[];this.onDisconnect=()=>{};}
+  get connected(){return !!this.device?.gatt?.connected&&!!this.writer;}
+  async connect(){
+    if(!globalThis.isSecureContext)throw Error('BLE 연결은 HTTPS로 연 제어 페이지에서 사용하세요.');
+    if(!navigator.bluetooth?.requestDevice)throw Error('아이폰에서는 Bluefy로 이 페이지를 열어 주세요.');
+    this.disconnect();
+    const device=await navigator.bluetooth.requestDevice({filters:[{services:[BleDestination.service]}]});
+    this.device=device;
+    device.addEventListener('gattserverdisconnected',()=>{if(this.device===device){this.writer=null;this.fail(Error('BLE 연결이 끊겼습니다. 저장 여부를 확인하고 재연결하세요.'));this.onDisconnect();}});
+    try {
+      const server=await device.gatt.connect(),service=await server.getPrimaryService(BleDestination.service);
+      this.writer=await service.getCharacteristic(BleDestination.command);
+      const reader=await service.getCharacteristic(BleDestination.response);
+      reader.addEventListener('characteristicvaluechanged',event=>this.receive(new Uint8Array(event.target.value.buffer,event.target.value.byteOffset,event.target.value.byteLength)));
+      await reader.startNotifications();this.rx=[];
+      return device.name||'ESP32 TRIP';
+    }catch(error){this.disconnect();throw error;}
+  }
+  fail(error){const pending=this.pending;this.pending=null;if(pending){clearTimeout(pending.timer);pending.reject(error);}}
+  disconnect(){this.fail(Error('연결이 해제되었습니다.'));const device=this.device;this.device=null;this.writer=null;this.rx=[];device?.gatt?.disconnect();}
+  receive(bytes){
+    for(const byte of bytes){
+      if(byte!==10){this.rx.push(byte);if(this.rx.length>4096){this.rx=[];this.fail(Error('기기 응답 길이가 올바르지 않습니다.'));}continue;}
+      const frame=new Uint8Array(this.rx);this.rx=[];let ack;try{ack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(frame));}catch{continue;}
+      const pending=this.pending;if(!pending||ack.id!==pending.id)continue;
+      if(ack.v!==1||ack.op!=='destination.set'){this.fail(Error('기기 응답 버전/명령이 맞지 않습니다.'));continue;}
+      if(ack.ok!==true||ack.saved!==true){this.fail(Error('기기가 목적지 저장을 완료하지 못했습니다.'));continue;}
+      if(typeof ack.latitude!=='number'||typeof ack.longitude!=='number'||Math.abs(ack.latitude-pending.target.latitude)>1e-7||Math.abs(ack.longitude-pending.target.longitude)>1e-7){this.fail(Error('기기에 저장된 좌표가 전송한 좌표와 다릅니다.'));continue;}
+      this.pending=null;clearTimeout(pending.timer);pending.resolve(ack);
+    }
+  }
+  async send(target){
+    if(!this.connected)throw Error('먼저 ESP32를 연결해 주세요.');
+    if(this.pending)throw Error('이전 전송의 저장 응답을 기다리고 있습니다.');
+    if(!Number.isFinite(target.latitude)||Math.abs(target.latitude)>90||!Number.isFinite(target.longitude)||Math.abs(target.longitude)>180)throw Error('전송 좌표가 올바르지 않습니다.');
+    const id=crypto.randomUUID(),command={v:1,id,op:'destination.set',latitude:target.latitude,longitude:target.longitude,name:String(target.name||'').slice(0,40)};
+    const bytes=new TextEncoder().encode(JSON.stringify(command)+'\n');if(bytes.length>2048)throw Error('목적지 데이터가 너무 깁니다.');
+    const ack=new Promise((resolve,reject)=>{this.pending={id,target,resolve,reject,timer:setTimeout(()=>this.fail(Error('기기의 저장 완료 응답이 없습니다. 목적지는 확인되지 않았습니다.')),10000)};});ack.catch(()=>{});
+    try {
+      for(let i=0;i<bytes.length;i+=20){if(!this.connected)throw Error('BLE 연결이 끊겼습니다.');const chunk=bytes.slice(i,i+20);if(this.writer.writeValueWithResponse)await this.writer.writeValueWithResponse(chunk);else await this.writer.writeValue(chunk);}
+      return await ack;
+    }catch(error){this.fail(error);throw error;}
+  }
+}
+
+const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleDestination()};
+(()=>{
+  const root=document.getElementById('iphone-ap-preview'),el=name=>root.querySelector('[data-ap="'+name+'"]');
+  const {mode,resolver,ble}=tripAdapters,preview=mode==='preview';
+  const defaults={page:'destination',input:'',name:'',brightness:80,volume:60,autoRecord:true};let state={...defaults};
+  let candidates=[],target=null,revision=0,resolving=false,sending=false,connecting=false,lastSaved=null;
+  const valid=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
+  function persist(){const values={...state};if(preview)window.openai?.setWidgetState?.({modelContent:{version:2,values}}).catch(()=>{});else try{localStorage.setItem('trip-bluefy-v2',JSON.stringify({modelContent:{version:2,values}}));}catch{}}
+  function restore(saved){const data=saved?.modelContent;if(![1,2].includes(data?.version)||!data.values)return;const v=data.values;state={...defaults};if(['connection','destination','settings'].includes(v.page))state.page=v.page;for(const key of['input','name'])if(typeof v[key]==='string')state[key]=v[key].slice(0,key==='name'?40:128);for(const key of['brightness','volume'])if(Number.isFinite(v[key]))state[key]=Math.max(key==='brightness'?20:0,Math.min(100,v[key]));if(typeof v.autoRecord==='boolean')state.autoRecord=v.autoRecord;}
+  function message(name,text,error=false){const n=el(name);n.hidden=false;n.textContent=text;n.dataset.error=String(error);n.setAttribute('role',error?'alert':'status');}
+  function decodeCode(input){
+    const code=input.trim().toUpperCase(),a='23456789CFGHJMPQRVWX';
+    if(code.indexOf('+')!==8||code.lastIndexOf('+')!==8||code.length>16||code.length===10||!/^[23456789CFGHJMPQRVWX0]{8}\+[23456789CFGHJMPQRVWX]*$/.test(code))throw Error('전체 Plus Code 형식을 확인하세요.');
+    const zero=code.indexOf('0');if(zero!==-1&&(zero<2||zero%2||code.length!==9||!/^0+$/.test(code.slice(zero,8))))throw Error('코드 패딩 형식을 확인하세요.');if(a.indexOf(code[0])>=9||a.indexOf(code[1])>=18)throw Error('코드 범위를 확인하세요.');
+    const d=code.replace(/[+0]/g,'');let lat=-90,lon=-180,dy=20,dx=20;
+    for(let i=0;i<Math.min(10,d.length);i+=2){dy=dx=20/20**(i/2);lat+=a.indexOf(d[i])*dy;lon+=a.indexOf(d[i+1])*dx;}
+    for(let i=10;i<d.length;i++){const n=a.indexOf(d[i]);dy/=5;dx/=4;lat+=Math.floor(n/4)*dy;lon+=(n%4)*dx;}
+    return {latitude:Math.min(90,lat+dy/2),longitude:Math.min(180,lon+dx/2),fullCode:code,address:'전체 Plus Code',name:'설정한 목적지',provider:'local'};
+  }
+  function classify(text){
+    text=text.trim();if(!text)throw Error('코드와 지역명을 붙여넣어 주세요.');
+    const pair=text.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*[,，]\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
+    if(pair){const lat=Number(pair[1]),lon=Number(pair[2]);if(!valid(lat,lon))throw Error('위도·경도 범위를 확인하세요.');return {local:{latitude:lat,longitude:lon,name:'설정한 목적지',address:'GPS 좌표',provider:'local'}};}
+    const code=text.match(/^([23456789CFGHJMPQRVWX0]+\+[23456789CFGHJMPQRVWX]*)(?:[\s,，]+(.*))?$/i);
+    if(!code)throw Error('Plus Code + 지역명 또는 위도, 경도를 입력하세요.');
+    if(code[1].indexOf('+')===8)return {local:decodeCode(code[1])};
+    if(![2,4,6].includes(code[1].indexOf('+'))||code[1].includes('0')||code[1].split('+')[1].length<2)throw Error('짧은 코드 형식을 확인하세요.');
+    if(!code[2]?.trim())throw Error('짧은 코드 뒤에 지역명이 필요합니다. 예: HR9P+Q2 서울특별시');
+    return {online:text};
+  }
+  function normalCandidate(candidate){
+    if(!candidate||!valid(candidate.latitude,candidate.longitude))throw Error('변환 서비스의 좌표가 올바르지 않습니다.');
+    if(candidate.fullCode){const area=decodeCode(candidate.fullCode);if(Math.abs(area.latitude-candidate.latitude)>1e-7||Math.abs(area.longitude-candidate.longitude)>1e-7)throw Error('변환된 코드와 좌표가 일치하지 않습니다.');}
+    return {latitude:candidate.latitude,longitude:candidate.longitude,fullCode:String(candidate.fullCode||'').slice(0,16),name:String(candidate.name||'목적지').slice(0,40),address:String(candidate.address||'').slice(0,200),provider:candidate.provider==='local'?'local':'online'};
+  }
+  function render(){
+    const title={destination:['어디로 갈까요?','복사한 코드를 붙여넣고, 블루투스로 보내세요.'],connection:['가까이, 바로 연결','목적지는 BLE로, 신호등은 Wi-Fi로.'],settings:['내 차에 맞게','설정 화면 미리보기 · 실제 기기 설정은 별도입니다.']}[state.page];
+    el('title').textContent=title[0];el('subtitle').textContent=title[1];el('mode-label').textContent=preview?'Bluefy 화면 미리보기 · 예제 변환 / 모의 BLE':'Bluefy 목적지 전송 · 실제 연결 모드';
+    root.dataset.mode=mode;root.dataset.connected=String(ble.connected);root.dataset.ready=String(!!target);root.dataset.saved=String(!!lastSaved);
+    root.querySelectorAll('[data-page]').forEach(n=>n.hidden=n.dataset.page!==state.page);root.querySelectorAll('[data-tab]').forEach(n=>n.setAttribute('aria-selected',String(n.dataset.tab===state.page)));
+    el('input').value=state.input;el('name').value=state.name;el('input').disabled=el('name').disabled=sending;
+    el('ble-state').textContent=ble.connected?(preview?'BLE · 모의 연결':'BLE · 연결됨'):'BLE · 미연결';
+    el('connect').textContent=connecting?'기기 선택 중…':ble.connected?'블루투스 연결 해제':preview?'ESP32 모의 연결':'ESP32 블루투스 연결';el('connect').disabled=connecting||sending;
+    el('resolve').disabled=resolving||sending;el('resolve').textContent=resolving?'온라인 위치 확인 중…':'위치 확인';el('send').disabled=!target||!ble.connected||resolving||sending;el('send').textContent=sending?'저장 완료 응답 대기…':'이 목적지를 ESP32로 전송';
+    el('target-name').textContent=target?(state.name.trim()||target.name):candidates.length?'목적지 후보를 선택해 주세요':'위치를 먼저 확인해 주세요';
+    el('target-coordinates').textContent=target?target.latitude.toFixed(6)+', '+target.longitude.toFixed(6):'전송 전에 목적지를 확인합니다.';
+    el('target-address').hidden=!target;el('target-address').textContent=target?[target.fullCode,target.address].filter(Boolean).join(' · '):'';
+    el('target-meta').textContent=target?'위치를 확인하고 아래 전송 버튼을 눌러 주세요.':'아직 전송하지 않았습니다.';el('clear').hidden=!target&&!candidates.length;el('clear').disabled=sending;
+    el('map-link').hidden=!target;if(target)el('map-link').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(target.latitude+','+target.longitude);
+    el('google-credit').hidden=!target||target.provider==='local';
+    const list=el('candidates');list.replaceChildren();if(candidates.length>1)candidates.forEach((candidate,index)=>{const label=document.createElement('label'),radio=document.createElement('input'),span=document.createElement('span');label.className='ap-choice';radio.type='radio';radio.name='bluefy-location';radio.value=String(index);radio.checked=candidate===target;radio.disabled=sending;span.textContent=candidate.address+' · '+candidate.fullCode;radio.addEventListener('change',()=>{target=candidate;render();});label.append(radio,span);list.append(label);});
+    root.querySelectorAll('[data-setting]').forEach(n=>{if(n.type==='checkbox')n.checked=state[n.dataset.setting];else{n.value=state[n.dataset.setting];el(n.dataset.setting+'-value').textContent=n.value+'%';}});
+  }
+  function invalidate(){revision++;candidates=[];target=null;lastSaved=null;el('feedback').hidden=true;message('transfer',ble.connected?'새 목적지 위치를 확인해 주세요.':'BLE 기기를 연결해 주세요.');render();}
+  for(const key of['input','name'])el(key).addEventListener('input',()=>{state[key]=el(key).value;if(key==='input')invalidate();else{lastSaved=null;render();}persist();});
+  const apply=async event=>{event.preventDefault();if(resolving||sending)return;const mine=++revision;target=null;candidates=[];lastSaved=null;try{const type=classify(state.input);resolving=true;render();let found=type.local?[type.local]:await resolver.resolve(type.online);if(mine!==revision)return;candidates=found.map(normalCandidate);if(!candidates.length)throw Error('일치하는 위치가 없습니다.');target=candidates.length===1?candidates[0]:null;message('feedback',preview?(type.local?'입력 위치를 확인했습니다.':'예제 온라인 변환 응답 · 실제 검색은 하지 않았습니다.'):'위치 확인 완료 · 지역명 기준 복원입니다. 지도와 좌표를 확인한 뒤 전송하세요.');message('transfer',ble.connected?'목적지를 확인하고 전송하세요.':'전송하려면 ESP32를 연결하세요.');}catch(error){if(mine===revision)message('feedback',error.message,true);}finally{resolving=false;render();}};
+  el('form').addEventListener('submit',apply);el('resolve').addEventListener('click',apply);el('form').addEventListener('keydown',event=>{if(event.key==='Enter')apply(event);});
+  el('connect').addEventListener('click',async()=>{if(connecting||sending)return;if(ble.connected){ble.disconnect();render();return;}connecting=true;render();try{const connection=ble.connect();const name=await connection;el('device-name').textContent=name;message('transfer',target?'기기 연결 완료. 목적지를 확인하고 전송하세요.':'기기 연결 완료. 목적지 위치를 확인하세요.');}catch(error){message('transfer',error.name==='NotFoundError'?'기기 선택이 취소되었습니다.':error.message,true);}finally{connecting=false;render();}});
+  ble.onDisconnect=()=>{message('transfer','연결이 해제되었습니다. 재연결한 뒤 전송하세요.',true);render();};
+  el('send').addEventListener('click',async()=>{if(sending||!target||!ble.connected||resolving)return;sending=true;lastSaved=null;const submitted={...target,name:state.name.trim()||target.name};render();message('transfer','전송 중 · 기기의 저장 완료 응답을 기다립니다.');try{await ble.send(submitted);lastSaved=submitted;message('transfer',preview?'모의 기기 저장 완료 · 실제 ESP32에는 전송하지 않았습니다.':'ESP32 저장 완료 · 계기판에서 목적지 방향을 확인하세요.');}catch(error){message('transfer',error.message,true);}finally{sending=false;render();}});
+  el('clear').addEventListener('click',()=>{if(!sending)invalidate();});
+  root.querySelectorAll('[data-tab]').forEach(n=>n.addEventListener('click',()=>{state.page=n.dataset.tab;render();persist();}));el('open-destination').addEventListener('click',()=>{state.page='destination';render();persist();});
+  root.querySelectorAll('[data-setting]').forEach(n=>n.addEventListener('input',()=>{state[n.dataset.setting]=n.type==='checkbox'?n.checked:Number(n.value);if(n.type!=='checkbox')el(n.dataset.setting+'-value').textContent=n.value+'%';el('settings-feedback').textContent='화면 미리보기만 반영됩니다. 실제 기기 설정 전송은 후속 기능입니다.';persist();}));el('calibrate').addEventListener('click',()=>{el('settings-feedback').textContent='보정 완료 화면 예시 · 실제 센서 보정은 실행하지 않았습니다.';});
+  if(preview)restore(window.openai?.widgetState);else try{restore(JSON.parse(localStorage.getItem('trip-bluefy-v2')));}catch{}
+  render();if(globalThis.lucide)lucide.createIcons();
+  if(!preview&&resolver.status){const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='font-size:13px;line-height:1.6;max-width:390px;margin:0 auto 12px;color:#445260';el('mode-label').after(notice);notice.textContent='지역 검색 서비스 상태를 확인하고 있습니다.';resolver.status().then(status=>{notice.textContent=status.apiKeyRequired===false?'지역 검색: Photon / OpenStreetMap · API 키 없이 사용합니다.':'지역 검색 서비스 설정을 확인해 주세요.';}).catch(()=>{notice.textContent='지역 검색 서비스 상태를 확인하지 못했습니다. 전체 코드와 GPS 좌표 입력은 사용할 수 있습니다.';});}
+  window.addEventListener('openai:set_globals',event=>{if(!preview||!event.detail?.globals?.widgetState)return;revision++;ble.disconnect();resolving=false;target=null;candidates=[];lastSaved=null;restore(event.detail.globals.widgetState);render();});
+})();
+
+</script>
+</div>
+
+</body></html>
