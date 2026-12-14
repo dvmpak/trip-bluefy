@@ -199,7 +199,7 @@ function createRegionResolver({clock=()=>Date.now(),minInterval=1500,cacheMs=600
       const endpoint=new URL(env.PHOTON_ENDPOINT||'https://photon.komoot.io/api/');
       if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password)throw new ResolveError('지역 검색 서버 설정을 확인하세요.',503);
       endpoint.search=new URLSearchParams({q:locality,countrycode:'KR',limit:'5'}).toString();
-      if(!/[가-힣]/.test(locality))endpoint.searchParams.set('lang','en');
+      endpoint.searchParams.set('lang',/[가-힣]/.test(locality)?'default':'en');
       let response;try{response=await upstream(endpoint,{headers:{'User-Agent':'TripBluefy/1.1 (personal BLE destination controller)'},signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();const raw=await response.text();if(raw.length>1_000_000)throw Error();result=JSON.parse(raw);if(!result||!Array.isArray(result.features))throw Error();}catch{throw new ResolveError('지역 검색 서비스에 연결하지 못했습니다. 잠시 후 다시 시도하거나 전체 코드를 입력하세요.',502);}
       if(cache.size>=64)cache.delete(cache.keys().next().value);cache.set(cacheKey,{time:now,result});
     }
