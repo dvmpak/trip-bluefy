@@ -70,7 +70,14 @@
     #iphone-ap-preview .ap-clear { white-space:nowrap; flex-shrink:0; }
     #iphone-ap-preview .ap-target-icon:not(:has(svg)) { display:none; }
     @media(max-width:360px) { #iphone-ap-preview .ap-main { padding:16px; } #iphone-ap-preview .ap-panel { padding:16px; } #iphone-ap-preview .ap-brand { padding:20px; } }
-  </style>
+    #iphone-ap-preview .ap-wifi { list-style:none; margin:12px 0; padding:0; }
+  #iphone-ap-preview .ap-wifi li { display:flex; align-items:center; gap:6px; padding:9px 0; border-bottom:1px solid #edf1f3; font-size:15px; }
+  #iphone-ap-preview .ap-wifi li span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #iphone-ap-preview .ap-mini { min-width:40px; min-height:36px; border:1px solid #d5dde3; border-radius:10px; background:#fff; color:#244f63; font:inherit; font-size:14px; }
+  #iphone-ap-preview .ap-mini:disabled { opacity:.35; }
+  #iphone-ap-preview .ap-label { display:block; margin-top:12px; font-size:14px; color:#445260; }
+  #iphone-ap-preview .ap-label output { float:right; font-weight:600; }
+</style>
   <p class="text-small ap-caption" data-ap="mode-label">Bluefy 목적지 전송 · 화면 미리보기</p>
   <div class="ap-phone">
     <div class="ap-system"><span>9:41</span><span class="ap-system-right"><i data-lucide="wifi" aria-hidden="true"></i><i data-lucide="battery-full" aria-hidden="true"></i></span></div>
@@ -113,13 +120,23 @@
         <p class="ap-footnote">아이폰 Chrome에서는 웹 BLE를 지원하지 않습니다.<br/>Bluefy를 사용하세요.</p>
       </section>
       <section data-page="settings" aria-label="기기 설정 미리보기" hidden>
-        <div class="ap-panel"><p class="ap-kicker">디스플레이 & 소리</p>
-          <div class="ap-setting"><label for="ap-brightness">화면 밝기<output data-ap="brightness-value">80%</output></label><input id="ap-brightness" class="ap-range" type="range" min="20" max="100" step="5" value="80" data-setting="brightness"/></div>
-          <div class="ap-setting"><label for="ap-volume">소리 크기<output data-ap="volume-value">60%</output></label><input id="ap-volume" class="ap-range" type="range" min="0" max="100" step="5" value="60" data-setting="volume"/></div>
-          <div class="ap-setting"><label for="ap-record">전원 켜면 자동 기록<input id="ap-record" type="checkbox" checked data-setting="autoRecord"/></label></div>
+        <div class="ap-panel"><p class="ap-kicker">와이파이 · 위에 있을수록 먼저</p>
+          <p class="ap-body">잡히는 것 중 위에 있는 와이파이에 붙습니다. 휴대폰 핫스팟은 맨 아래에 두면 다른 와이파이가 없을 때만 씁니다. 최대 5개.</p>
+          <ol class="ap-wifi" data-ap="wifi-list"></ol>
+          <form data-ap="wifi-form" autocomplete="off">
+            <input class="ap-input" data-ap="wifi-ssid" maxlength="32" placeholder="와이파이 이름" autocapitalize="off" spellcheck="false"/>
+            <input class="ap-input" data-ap="wifi-pass" type="password" maxlength="64" placeholder="비밀번호 (8자 이상, 없으면 비움)" autocomplete="new-password"/>
+            <button class="ap-button ap-secondary" style="margin-top:10px" type="submit" data-ap="wifi-add">기기에 추가</button>
+          </form>
+        </div>
+        <div class="ap-panel"><p class="ap-kicker">신호등 API 키</p>
+          <p class="ap-body">키는 블루투스로 기기에만 보내고 기기 안에 저장합니다. 이 페이지와 휴대폰에는 남지 않고, 기기도 키를 다시 보내 주지 않습니다.</p>
+          <label class="ap-label">서울 T-DATA <output data-ap="key-seoul-state">—</output><input class="ap-input" data-ap="key-seoul" type="password" autocomplete="off" maxlength="95" placeholder="새 키 입력"/></label>
+          <label class="ap-label">공공데이터포털 (교차로·울산) <output data-ap="key-klid-state">—</output><input class="ap-input" data-ap="key-klid" type="password" autocomplete="off" maxlength="159" placeholder="새 키 입력"/></label>
+          <div style="display:flex;gap:8px;margin-top:10px"><button class="ap-button ap-secondary" type="button" data-ap="keys-save">키 저장</button><button class="ap-button ap-secondary" type="button" data-ap="keys-clear">키 지우기</button></div>
         </div>
         <div class="ap-panel"><p class="ap-kicker">설치 보정</p><h3>수준기 영점</h3><p class="ap-body">수평인 곳에 주차하고 장착을 마친 뒤 보정합니다.</p><button class="ap-button ap-secondary" style="margin-top:16px" type="button" data-ap="calibrate">영점 보정 미리보기</button></div>
-        <p class="ap-footnote" data-ap="settings-feedback" role="status" aria-live="polite">설정 조작은 이 시안 안에서만 반영됩니다.</p>
+        <p class="ap-footnote" data-ap="settings-feedback" role="status" aria-live="polite">기기를 연결하면 와이파이 목록과 키 상태를 불러옵니다.</p>
       </section>
     </main>
     <nav class="ap-nav" aria-label="화면 선택"><button class="ap-tab" type="button" data-tab="connection" aria-selected="false"><i data-lucide="bluetooth" aria-hidden="true"></i>연결</button><button class="ap-tab" type="button" data-tab="destination" aria-selected="true"><i data-lucide="navigation" aria-hidden="true"></i>목적지</button><button class="ap-tab" type="button" data-tab="settings" aria-selected="false"><i data-lucide="settings-2" aria-hidden="true"></i>설정</button></nav>
@@ -245,11 +262,21 @@ class BleDestination {
       if(byte!==10){this.rx.push(byte);if(this.rx.length>4096){this.rx=[];this.fail(Error('기기 응답 길이가 올바르지 않습니다.'));}continue;}
       const frame=new Uint8Array(this.rx);this.rx=[];let ack;try{ack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(frame));}catch{continue;}
       const pending=this.pending;if(!pending||ack.id!==pending.id)continue;
+      if(pending.op){if(ack.v!==1||ack.op!==pending.op){this.fail(Error('기기 응답 버전/명령이 맞지 않습니다.'));continue;}if(ack.ok!==true){this.fail(Error(ack.error==='unknown op'?'기기 펌웨어가 오래되었습니다. 펌웨어를 업데이트하세요.':'기기가 거절했습니다: '+(ack.error||'오류')));continue;}this.pending=null;clearTimeout(pending.timer);pending.resolve(ack);continue;}
       if(ack.v!==1||ack.op!=='destination.set'){this.fail(Error('기기 응답 버전/명령이 맞지 않습니다.'));continue;}
       if(ack.ok!==true||ack.saved!==true){this.fail(Error('기기가 목적지 저장을 완료하지 못했습니다.'));continue;}
       if(typeof ack.latitude!=='number'||typeof ack.longitude!=='number'||Math.abs(ack.latitude-pending.target.latitude)>1e-7||Math.abs(ack.longitude-pending.target.longitude)>1e-7){this.fail(Error('기기에 저장된 좌표가 전송한 좌표와 다릅니다.'));continue;}
       this.pending=null;clearTimeout(pending.timer);pending.resolve(ack);
     }
+  }
+  // Any other op ({v:1,id,op,...fields}); resolves with the device's ok reply. Keys and passwords go only to the device.
+  async request(op,fields={}){
+    if(!this.connected)throw Error('먼저 ESP32를 연결해 주세요.');
+    if(this.pending)throw Error('이전 요청의 응답을 기다리고 있습니다.');
+    const id=crypto.randomUUID(),bytes=new TextEncoder().encode(JSON.stringify({v:1,id,op,...fields})+'\n');if(bytes.length>2048)throw Error('보낼 내용이 너무 깁니다.');
+    const ack=new Promise((resolve,reject)=>{this.pending={id,op,resolve,reject,timer:setTimeout(()=>this.fail(Error('기기 응답이 없습니다.')),10000)};});ack.catch(()=>{});
+    try{for(let i=0;i<bytes.length;i+=20){if(!this.connected)throw Error('BLE 연결이 끊겼습니다.');const chunk=bytes.slice(i,i+20);if(this.writer.writeValueWithResponse)await this.writer.writeValueWithResponse(chunk);else await this.writer.writeValue(chunk);}return await ack;}
+    catch(error){this.fail(error);throw error;}
   }
   async send(target){
     if(!this.connected)throw Error('먼저 ESP32를 연결해 주세요.');
@@ -300,8 +327,8 @@ const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleD
     if(candidate.fullCode){const area=decodeCode(candidate.fullCode);if(Math.abs(area.latitude-candidate.latitude)>1e-7||Math.abs(area.longitude-candidate.longitude)>1e-7)throw Error('변환된 코드와 좌표가 일치하지 않습니다.');}
     return {latitude:candidate.latitude,longitude:candidate.longitude,fullCode:String(candidate.fullCode||'').slice(0,16),name:String(candidate.name||'목적지').slice(0,40),address:String(candidate.address||'').slice(0,200),provider:candidate.provider==='local'?'local':'online'};
   }
-  function render(){
-    const title={destination:['어디로 갈까요?','복사한 코드를 붙여넣고, 블루투스로 보내세요.'],connection:['가까이, 바로 연결','목적지는 BLE로, 신호등은 Wi-Fi로.'],settings:['내 차에 맞게','설정 화면 미리보기 · 실제 기기 설정은 별도입니다.']}[state.page];
+  let render=function(){
+    const title={destination:['어디로 갈까요?','복사한 코드를 붙여넣고, 블루투스로 보내세요.'],connection:['가까이, 바로 연결','목적지는 BLE로, 신호등은 Wi-Fi로.'],settings:['내 차에 맞게','와이파이 순서와 신호등 키를 기기에 저장합니다.']}[state.page];
     el('title').textContent=title[0];el('subtitle').textContent=title[1];el('mode-label').textContent=preview?'Bluefy 화면 미리보기 · 예제 변환 / 모의 BLE':'Bluefy 목적지 전송 · 실제 연결 모드';
     root.dataset.mode=mode;root.dataset.connected=String(ble.connected);root.dataset.ready=String(!!target);root.dataset.saved=String(!!lastSaved);
     root.querySelectorAll('[data-page]').forEach(n=>n.hidden=n.dataset.page!==state.page);root.querySelectorAll('[data-tab]').forEach(n=>n.setAttribute('aria-selected',String(n.dataset.tab===state.page)));
@@ -316,18 +343,42 @@ const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleD
     el('map-link').hidden=!target;if(target)el('map-link').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(target.latitude+','+target.longitude);
     el('google-credit').hidden=!target||target.provider==='local';
     const list=el('candidates');list.replaceChildren();if(candidates.length>1)candidates.forEach((candidate,index)=>{const label=document.createElement('label'),radio=document.createElement('input'),span=document.createElement('span');label.className='ap-choice';radio.type='radio';radio.name='bluefy-location';radio.value=String(index);radio.checked=candidate===target;radio.disabled=sending;span.textContent=candidate.address+' · '+candidate.fullCode;radio.addEventListener('change',()=>{target=candidate;render();});label.append(radio,span);list.append(label);});
-    root.querySelectorAll('[data-setting]').forEach(n=>{if(n.type==='checkbox')n.checked=state[n.dataset.setting];else{n.value=state[n.dataset.setting];el(n.dataset.setting+'-value').textContent=n.value+'%';}});
-  }
+  };
   function invalidate(){revision++;candidates=[];target=null;lastSaved=null;el('feedback').hidden=true;message('transfer',ble.connected?'새 목적지 위치를 확인해 주세요.':'BLE 기기를 연결해 주세요.');render();}
   for(const key of['input','name'])el(key).addEventListener('input',()=>{state[key]=el(key).value;if(key==='input')invalidate();else{lastSaved=null;render();}persist();});
   const apply=async event=>{event.preventDefault();if(resolving||sending)return;const mine=++revision;target=null;candidates=[];lastSaved=null;try{const type=classify(state.input);resolving=true;render();let found=type.local?[type.local]:await resolver.resolve(type.online);if(mine!==revision)return;candidates=found.map(normalCandidate);if(!candidates.length)throw Error('일치하는 위치가 없습니다.');target=candidates.length===1?candidates[0]:null;message('feedback',preview?(type.local?'입력 위치를 확인했습니다.':'예제 온라인 변환 응답 · 실제 검색은 하지 않았습니다.'):'위치 확인 완료 · 지역명 기준 복원입니다. 지도와 좌표를 확인한 뒤 전송하세요.');message('transfer',ble.connected?'목적지를 확인하고 전송하세요.':'전송하려면 ESP32를 연결하세요.');}catch(error){if(mine===revision)message('feedback',error.message,true);}finally{resolving=false;render();}};
   el('form').addEventListener('submit',apply);el('resolve').addEventListener('click',apply);el('form').addEventListener('keydown',event=>{if(event.key==='Enter')apply(event);});
-  el('connect').addEventListener('click',async()=>{if(connecting||sending)return;if(ble.connected){ble.disconnect();render();return;}connecting=true;render();try{const connection=ble.connect();const name=await connection;el('device-name').textContent=name;message('transfer',target?'기기 연결 완료. 목적지를 확인하고 전송하세요.':'기기 연결 완료. 목적지 위치를 확인하세요.');}catch(error){message('transfer',error.name==='NotFoundError'?'기기 선택이 취소되었습니다.':error.message,true);}finally{connecting=false;render();}});
+  el('connect').addEventListener('click',async()=>{if(connecting||sending)return;if(ble.connected){ble.disconnect();render();return;}connecting=true;render();try{const connection=ble.connect();const name=await connection;el('device-name').textContent=name;loadDevice();message('transfer',target?'기기 연결 완료. 목적지를 확인하고 전송하세요.':'기기 연결 완료. 목적지 위치를 확인하세요.');}catch(error){message('transfer',error.name==='NotFoundError'?'기기 선택이 취소되었습니다.':error.message,true);}finally{connecting=false;render();}});
   ble.onDisconnect=()=>{message('transfer','연결이 해제되었습니다. 재연결한 뒤 전송하세요.',true);render();};
   el('send').addEventListener('click',async()=>{if(sending||!target||!ble.connected||resolving)return;sending=true;lastSaved=null;const submitted={...target,name:state.name.trim()||target.name};render();message('transfer','전송 중 · 기기의 저장 완료 응답을 기다립니다.');try{await ble.send(submitted);lastSaved=submitted;message('transfer',preview?'모의 기기 저장 완료 · 실제 ESP32에는 전송하지 않았습니다.':'ESP32 저장 완료 · 계기판에서 목적지 방향을 확인하세요.');}catch(error){message('transfer',error.message,true);}finally{sending=false;render();}});
   el('clear').addEventListener('click',()=>{if(!sending)invalidate();});
   root.querySelectorAll('[data-tab]').forEach(n=>n.addEventListener('click',()=>{state.page=n.dataset.tab;render();persist();}));el('open-destination').addEventListener('click',()=>{state.page='destination';render();persist();});
-  root.querySelectorAll('[data-setting]').forEach(n=>n.addEventListener('input',()=>{state[n.dataset.setting]=n.type==='checkbox'?n.checked:Number(n.value);if(n.type!=='checkbox')el(n.dataset.setting+'-value').textContent=n.value+'%';el('settings-feedback').textContent='화면 미리보기만 반영됩니다. 실제 기기 설정 전송은 후속 기능입니다.';persist();}));el('calibrate').addEventListener('click',()=>{el('settings-feedback').textContent='보정 완료 화면 예시 · 실제 센서 보정은 실행하지 않았습니다.';});
+  el('calibrate').addEventListener('click',()=>{el('settings-feedback').textContent='보정 완료 화면 예시 · 실제 센서 보정은 실행하지 않았습니다.';});
+  // Wi-Fi list and signal keys (sent only to the device over BLE; never stored here)
+  let wifi=[],keyState={seoul:null,klid:null},devBusy=false;
+  const setFb=(t,err=false)=>{const n=el('settings-feedback');n.textContent=t;n.dataset.error=String(err);};
+  function renderWifi(){const ol=el('wifi-list');ol.replaceChildren();
+    wifi.forEach((n,i)=>{const li=document.createElement('li'),name=document.createElement('span'),up=document.createElement('button'),down=document.createElement('button'),del=document.createElement('button');
+      name.textContent=(i+1)+'. '+n.ssid+(n.hasPassword?'':' (비밀번호 없음)');
+      for(const [b,t,fn] of [[up,'↑',()=>move(i,i-1)],[down,'↓',()=>move(i,i+1)],[del,'삭제',()=>removeNet(i)]]){b.type='button';b.textContent=t;b.className='ap-mini';b.disabled=devBusy||!ble.connected;b.addEventListener('click',fn);}
+      up.disabled||=i===0;down.disabled||=i===wifi.length-1;li.append(name,up,down,del);ol.append(li);});
+    if(!wifi.length){const li=document.createElement('li');li.textContent=ble.connected?'저장된 와이파이가 없습니다.':'기기를 연결하면 보입니다.';ol.append(li);}
+    el('wifi-add').disabled=devBusy||!ble.connected||wifi.length>=5;el('keys-save').disabled=el('keys-clear').disabled=devBusy||!ble.connected;
+    const ks=v=>v===null?'—':v?'설정됨':'없음';el('key-seoul-state').textContent=ks(keyState.seoul);el('key-klid-state').textContent=ks(keyState.klid);}
+  async function dev(fn,okText){if(devBusy)return;devBusy=true;renderWifi();try{await fn();await loadDevice(true);if(okText)setFb(okText);}catch(e){setFb(e.message,true);}finally{devBusy=false;renderWifi();}}
+  async function loadDevice(inner=false){if(!ble.connected||!ble.request){wifi=[];keyState={seoul:null,klid:null};renderWifi();return;}
+    const run=async()=>{const l=await ble.request('wifi.list');wifi=(l.networks||[]).map(n=>({ssid:String(n.ssid),hasPassword:!!n.hasPassword}));const s=await ble.request('status.get');keyState={seoul:!!s.status?.keySeoul,klid:!!s.status?.keyKlid};setFb(s.status?.wifi?'지금 연결된 와이파이: '+s.status.wifi:'와이파이 목록을 불러왔습니다.');};
+    if(inner)return run();devBusy=true;renderWifi();try{await run();}catch(e){setFb(e.message,true);}finally{devBusy=false;renderWifi();}}
+  const move=(from,to)=>dev(()=>ble.request('wifi.move',{from,to}),'순서를 바꿨습니다.');
+  const removeNet=i=>{if(confirm(`'${wifi[i].ssid}'을(를) 기기에서 지울까요?`))dev(()=>ble.request('wifi.remove',{slot:i}),'지웠습니다.');};
+  el('wifi-form').addEventListener('submit',e=>{e.preventDefault();const ssid=el('wifi-ssid').value.trim(),pass=el('wifi-pass').value;
+    if(!ssid){setFb('와이파이 이름을 입력하세요.',true);return;}if(pass&&pass.length<8){setFb('비밀번호는 8자 이상입니다.',true);return;}
+    const same=wifi.findIndex(n=>n.ssid===ssid),slot=same>=0?same:wifi.length;
+    dev(async()=>{await ble.request('wifi.set',{slot,ssid,password:pass});el('wifi-ssid').value='';el('wifi-pass').value='';},same>=0?'비밀번호를 바꿨습니다.':'추가했습니다. 순서는 ↑↓로 바꾸세요.');});
+  el('keys-save').addEventListener('click',()=>{const f={},s=el('key-seoul').value.trim(),k=el('key-klid').value.trim();if(s)f.seoul=s;if(k)f.klid=k;
+    if(!s&&!k){setFb('저장할 키를 입력하세요.',true);return;}dev(async()=>{await ble.request('keys.set',f);el('key-seoul').value='';el('key-klid').value='';},'키를 기기에 저장했습니다.');});
+  el('keys-clear').addEventListener('click',()=>{if(confirm('기기에 저장된 신호등 키를 모두 지울까요?'))dev(()=>ble.request('keys.set',{seoul:'',klid:''}),'키를 지웠습니다.');});
+  const baseRender=render;render=function(){baseRender();renderWifi();};
   if(preview)restore(window.openai?.widgetState);else try{restore(JSON.parse(localStorage.getItem('trip-bluefy-v2')));}catch{}
   render();if(globalThis.lucide)lucide.createIcons();
   if(!preview&&resolver.status){const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='font-size:13px;line-height:1.6;max-width:390px;margin:0 auto 12px;color:#445260';el('mode-label').after(notice);notice.textContent='지역 검색 서비스 상태를 확인하고 있습니다.';resolver.status().then(status=>{notice.textContent=status.apiKeyRequired===false?'지역 검색: Photon / OpenStreetMap · API 키 없이 사용합니다.':'지역 검색 서비스 설정을 확인해 주세요.';}).catch(()=>{notice.textContent='지역 검색 서비스 상태를 확인하지 못했습니다. 전체 코드와 GPS 좌표 입력은 사용할 수 있습니다.';});}
