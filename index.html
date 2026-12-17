@@ -77,6 +77,18 @@
   #iphone-ap-preview .ap-mini:disabled { opacity:.35; }
   #iphone-ap-preview .ap-label { display:block; margin-top:12px; font-size:14px; color:#445260; }
   #iphone-ap-preview .ap-label output { float:right; font-weight:600; }
+    #iphone-ap-preview .ap-places-tabs { margin-bottom:6px; }
+    #iphone-ap-preview .ap-places-tabs .ap-segment { min-height:40px; padding:8px 6px; }
+    #iphone-ap-preview .ap-places-tabs small { margin-left:4px; color:#8996a1; font-size:11px; }
+    #iphone-ap-preview .ap-places { list-style:none; margin:0; padding:0; max-height:300px; overflow-y:auto; }
+    #iphone-ap-preview .ap-places li { display:flex; align-items:center; gap:6px; padding:6px 0; border-bottom:1px solid #edf1f3; }
+    #iphone-ap-preview .ap-places li:last-child { border-bottom:0; }
+    #iphone-ap-preview .ap-place-pick { flex:1; min-width:0; min-height:44px; text-align:left; border:0; background:transparent; padding:4px 0; color:#172231; display:flex; flex-direction:column; gap:2px; }
+    #iphone-ap-preview .ap-place-pick strong { font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #iphone-ap-preview .ap-place-pick span { font-size:12px; color:#758390; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #iphone-ap-preview .ap-place-empty { font-size:13px; line-height:1.5; color:#788692; }
+    #iphone-ap-preview .ap-star { color:#c98a00; font-size:17px; }
+    #iphone-ap-preview .ap-target-star { white-space:nowrap; border:0; background:transparent; color:#a06f00; padding:8px 0; min-height:44px; font-size:13px; font-weight:600; }
 </style>
   <p class="text-small ap-caption" data-ap="mode-label">Bluefy 목적지 전송 · 화면 미리보기</p>
   <div class="ap-phone">
@@ -86,6 +98,12 @@
     <main class="ap-main">
       <button type="button" class="ap-button ap-secondary" data-ap="connect" style="margin-bottom:16px">ESP32 블루투스 연결</button>
       <section data-page="destination" aria-label="목적지 입력">
+        <div class="ap-panel">
+          <p class="ap-kicker">저장한 목적지</p>
+          <div class="ap-segments ap-places-tabs" role="group" aria-label="목록 선택"><button type="button" class="ap-segment" data-places-tab="favorites" aria-pressed="true">★ 즐겨찾기<small data-ap="places-count-fav"></small></button><button type="button" class="ap-segment" data-places-tab="recent" aria-pressed="false">최근 보낸 곳<small data-ap="places-count-recent"></small></button></div>
+          <ul class="ap-places" data-ap="places-list" aria-label="저장한 목적지 목록"></ul>
+          <p class="ap-help" style="margin:8px 0 0">누르면 바로 불러옵니다. 이 휴대폰 브라우저에만 저장됩니다.</p>
+        </div>
         <div class="ap-panel">
           <p class="ap-kicker">01 · 목적지 찾기</p>
           <form data-ap="form">
@@ -101,7 +119,7 @@
           <div class="ap-target-row"><div class="ap-target-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div><div><p class="ap-target-name" data-ap="target-name">위치를 먼저 확인해 주세요</p><p class="ap-coordinates" data-ap="target-coordinates">전송 전에 목적지를 확인합니다.</p></div></div>
           <div data-ap="candidates" class="ap-choice-list" aria-label="위치 후보"></div>
           <p class="ap-coordinates" data-ap="target-address" style="margin-top:12px" hidden></p>
-          <div class="ap-target-meta"><span data-ap="target-meta">아직 전송하지 않았습니다.</span><button type="button" class="ap-clear" data-ap="clear" hidden>선택 취소</button></div>
+          <div class="ap-target-meta"><span data-ap="target-meta">아직 전송하지 않았습니다.</span><span style="display:flex;gap:10px;align-items:center"><button type="button" class="ap-target-star" data-ap="target-star" aria-pressed="false" hidden>☆ 즐겨찾기</button><button type="button" class="ap-clear" data-ap="clear" hidden>선택 취소</button></span></div>
           <a data-ap="map-link" target="_blank" rel="noopener noreferrer" class="ap-map-link" hidden>Google 지도에서 위치 확인</a>
           <p data-ap="google-credit" class="ap-coordinates" style="color:#5e5e5e" hidden>지역 검색: Photon · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 기여자</a></p>
           <button class="ap-button" type="button" data-ap="send" style="margin-top:14px" disabled>이 목적지를 ESP32로 전송</button>
@@ -350,7 +368,7 @@ const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleD
   el('form').addEventListener('submit',apply);el('resolve').addEventListener('click',apply);el('form').addEventListener('keydown',event=>{if(event.key==='Enter')apply(event);});
   el('connect').addEventListener('click',async()=>{if(connecting||sending)return;if(ble.connected){ble.disconnect();render();return;}connecting=true;render();try{const connection=ble.connect();const name=await connection;el('device-name').textContent=name;loadDevice();message('transfer',target?'기기 연결 완료. 목적지를 확인하고 전송하세요.':'기기 연결 완료. 목적지 위치를 확인하세요.');}catch(error){message('transfer',error.name==='NotFoundError'?'기기 선택이 취소되었습니다.':error.message,true);}finally{connecting=false;render();}});
   ble.onDisconnect=()=>{message('transfer','연결이 해제되었습니다. 재연결한 뒤 전송하세요.',true);render();};
-  el('send').addEventListener('click',async()=>{if(sending||!target||!ble.connected||resolving)return;sending=true;lastSaved=null;const submitted={...target,name:state.name.trim()||target.name};render();message('transfer','전송 중 · 기기의 저장 완료 응답을 기다립니다.');try{await ble.send(submitted);lastSaved=submitted;message('transfer',preview?'모의 기기 저장 완료 · 실제 ESP32에는 전송하지 않았습니다.':'ESP32 저장 완료 · 계기판에서 목적지 방향을 확인하세요.');}catch(error){message('transfer',error.message,true);}finally{sending=false;render();}});
+  el('send').addEventListener('click',async()=>{if(sending||!target||!ble.connected||resolving)return;sending=true;lastSaved=null;const submitted={...target,name:state.name.trim()||target.name};render();message('transfer','전송 중 · 기기의 저장 완료 응답을 기다립니다.');try{await ble.send(submitted);lastSaved=submitted;places.record(submitted,state.input);message('transfer',preview?'모의 기기 저장 완료 · 실제 ESP32에는 전송하지 않았습니다.':'ESP32 저장 완료 · 계기판에서 목적지 방향을 확인하세요.');}catch(error){message('transfer',error.message,true);}finally{sending=false;render();}});
   el('clear').addEventListener('click',()=>{if(!sending)invalidate();});
   root.querySelectorAll('[data-tab]').forEach(n=>n.addEventListener('click',()=>{state.page=n.dataset.tab;render();persist();}));el('open-destination').addEventListener('click',()=>{state.page='destination';render();persist();});
   el('calibrate').addEventListener('click',()=>{el('settings-feedback').textContent='보정 완료 화면 예시 · 실제 센서 보정은 실행하지 않았습니다.';});
@@ -378,7 +396,35 @@ const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleD
   el('keys-save').addEventListener('click',()=>{const f={},s=el('key-seoul').value.trim(),k=el('key-klid').value.trim();if(s)f.seoul=s;if(k)f.klid=k;
     if(!s&&!k){setFb('저장할 키를 입력하세요.',true);return;}dev(async()=>{await ble.request('keys.set',f);el('key-seoul').value='';el('key-klid').value='';},'키를 기기에 저장했습니다.');});
   el('keys-clear').addEventListener('click',()=>{if(confirm('기기에 저장된 신호등 키를 모두 지울까요?'))dev(()=>ble.request('keys.set',{seoul:'',klid:''}),'키를 지웠습니다.');});
-  const baseRender=render;render=function(){baseRender();renderWifi();};
+  // Saved destinations: recent history (successful sends only) + favorites. Kept only in this phone's browser storage.
+  const places=(()=>{const KEY=preview?'trip-bluefy-places-preview':'trip-bluefy-places-v1',MAX_RECENT=20,MAX_FAV=30;let mem=null,tab='favorites';
+    const clean=p=>valid(p?.latitude,p?.longitude)?{latitude:p.latitude,longitude:p.longitude,fullCode:String(p.fullCode||'').slice(0,16),name:String(p.name||'목적지').slice(0,40),address:String(p.address||'').slice(0,200),input:String(p.input||'').slice(0,128),at:Number(p.at)||0}:null;
+    const load=()=>{if(mem)return mem;let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{};}catch{}mem={recent:(Array.isArray(d.recent)?d.recent:[]).map(clean).filter(Boolean).slice(0,MAX_RECENT),favorites:(Array.isArray(d.favorites)?d.favorites:[]).map(clean).filter(Boolean).slice(0,MAX_FAV)};tab=mem.favorites.length?'favorites':'recent';return mem;};
+    const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:1,recent:mem.recent,favorites:mem.favorites}));}catch{}};
+    const same=(a,b)=>Math.abs(a.latitude-b.latitude)<1e-6&&Math.abs(a.longitude-b.longitude)<1e-6;
+    const entry=(t,input)=>clean({...t,input:t.fullCode||input||t.latitude+', '+t.longitude,at:Date.now()});
+    function record(t,input){const d=load(),e=entry(t,input);if(!e)return;d.recent=[e,...d.recent.filter(x=>!same(x,e))].slice(0,MAX_RECENT);const f=d.favorites.find(x=>same(x,e));if(f){f.at=e.at;}save();draw();}
+    function isFav(p){return load().favorites.some(x=>same(x,p));}
+    function toggleFav(p){const d=load();if(isFav(p))d.favorites=d.favorites.filter(x=>!same(x,p));else{if(d.favorites.length>=MAX_FAV){message('feedback','즐겨찾기는 최대 '+MAX_FAV+'개입니다. 안 쓰는 것을 먼저 지워 주세요.',true);return;}d.favorites=[{...clean(p),at:Date.now()},...d.favorites];}save();draw();}
+    function remove(list,p){const d=load();d[list]=d[list].filter(x=>!same(x,p));save();draw();}
+    function use(p){if(sending||resolving)return;revision++;const t=normalCandidate({...p,provider:'local'});state.input=p.input||p.fullCode||p.latitude+', '+p.longitude;state.name=p.name;candidates=[t];target=t;lastSaved=null;persist();message('feedback','저장된 목적지를 불러왔습니다 · '+p.name);message('transfer',ble.connected?'목적지를 확인하고 전송하세요.':'전송하려면 ESP32를 연결하세요.');render();el('send').scrollIntoView?.({block:'center',behavior:'smooth'});}
+    const when=t=>{if(!t)return'';const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):(d.getMonth()+1)+'/'+d.getDate();};
+    function draw(){const d=load(),list=el('places-list');list.replaceChildren();
+      for(const b of root.querySelectorAll('[data-places-tab]'))b.setAttribute('aria-pressed',String(b.dataset.placesTab===tab));
+      el('places-count-fav').textContent=d.favorites.length?String(d.favorites.length):'';el('places-count-recent').textContent=d.recent.length?String(d.recent.length):'';
+      const items=tab==='favorites'?d.favorites:d.recent;
+      if(!items.length){const li=document.createElement('li');li.className='ap-place-empty';li.textContent=tab==='favorites'?'아직 즐겨찾기가 없습니다. 최근 목록이나 확인한 목적지에서 ☆를 누르세요.':'ESP32에 저장된 목적지가 여기에 쌓입니다. (최근 '+MAX_RECENT+'개)';list.append(li);}
+      for(const p of items){const li=document.createElement('li'),pick=document.createElement('button'),name=document.createElement('strong'),sub=document.createElement('span'),star=document.createElement('button'),del=document.createElement('button'),fav=isFav(p);
+        pick.type='button';pick.className='ap-place-pick';pick.disabled=sending||resolving;name.textContent=p.name;sub.textContent=[p.fullCode||p.latitude.toFixed(5)+', '+p.longitude.toFixed(5),when(p.at)].filter(Boolean).join(' · ');pick.append(name,sub);pick.addEventListener('click',()=>use(p));pick.setAttribute('aria-label',p.name+' 불러오기');
+        star.type='button';star.className='ap-mini ap-star';star.textContent=fav?'★':'☆';star.setAttribute('aria-pressed',String(fav));star.setAttribute('aria-label',fav?'즐겨찾기 해제':'즐겨찾기 추가');star.addEventListener('click',()=>toggleFav(p));
+        del.type='button';del.className='ap-mini';del.textContent='삭제';del.setAttribute('aria-label',p.name+' '+(tab==='favorites'?'즐겨찾기에서':'최근 목록에서')+' 삭제');del.addEventListener('click',()=>{if(tab==='favorites'||confirm(`'${p.name}'을(를) 최근 목록에서 지울까요?`))remove(tab,p);});
+        li.append(pick,star,del);list.append(li);}
+      const cur=target&&{...target,name:state.name.trim()||target.name};el('target-star').hidden=!cur;if(cur){const f=isFav(cur);el('target-star').textContent=f?'★ 즐겨찾기':'☆ 즐겨찾기';el('target-star').setAttribute('aria-pressed',String(f));el('target-star').disabled=sending;}
+    }
+    root.querySelectorAll('[data-places-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.placesTab;draw();}));
+    el('target-star').addEventListener('click',()=>{if(target)toggleFav({...target,name:state.name.trim()||target.name,input:target.fullCode||state.input});});
+    return {record,draw};})();
+  const baseRender=render;render=function(){baseRender();renderWifi();places.draw();};
   if(preview)restore(window.openai?.widgetState);else try{restore(JSON.parse(localStorage.getItem('trip-bluefy-v2')));}catch{}
   render();if(globalThis.lucide)lucide.createIcons();
   if(!preview&&resolver.status){const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='font-size:13px;line-height:1.6;max-width:390px;margin:0 auto 12px;color:#445260';el('mode-label').after(notice);notice.textContent='지역 검색 서비스 상태를 확인하고 있습니다.';resolver.status().then(status=>{notice.textContent=status.apiKeyRequired===false?'지역 검색: Photon / OpenStreetMap · API 키 없이 사용합니다.':'지역 검색 서비스 설정을 확인해 주세요.';}).catch(()=>{notice.textContent='지역 검색 서비스 상태를 확인하지 못했습니다. 전체 코드와 GPS 좌표 입력은 사용할 수 있습니다.';});}
