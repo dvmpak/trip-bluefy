@@ -147,10 +147,11 @@
             <button class="ap-button ap-secondary" style="margin-top:10px" type="submit" data-ap="wifi-add">기기에 추가</button>
           </form>
         </div>
-        <div class="ap-panel"><p class="ap-kicker">신호등 API 키</p>
+        <div class="ap-panel"><p class="ap-kicker">신호등 · 교통 API 키</p>
           <p class="ap-body">키는 블루투스로 기기에만 보내고 기기 안에 저장합니다. 이 페이지와 휴대폰에는 남지 않고, 기기도 키를 다시 보내 주지 않습니다.</p>
           <label class="ap-label">서울 T-DATA <output data-ap="key-seoul-state">—</output><input class="ap-input" data-ap="key-seoul" type="password" autocomplete="off" maxlength="95" placeholder="새 키 입력"/></label>
           <label class="ap-label">공공데이터포털 (교차로·울산) <output data-ap="key-klid-state">—</output><input class="ap-input" data-ap="key-klid" type="password" autocomplete="off" maxlength="159" placeholder="새 키 입력"/></label>
+          <label class="ap-label">국가교통정보센터 (앞길 정체) <output data-ap="key-its-state">—</output><input class="ap-input" data-ap="key-its" type="password" autocomplete="off" maxlength="63" placeholder="새 키 입력"/></label>
           <div style="display:flex;gap:8px;margin-top:10px"><button class="ap-button ap-secondary" type="button" data-ap="keys-save">키 저장</button><button class="ap-button ap-secondary" type="button" data-ap="keys-clear">키 지우기</button></div>
         </div>
         <div class="ap-panel"><p class="ap-kicker">설치 보정</p><h3>수준기 영점</h3><p class="ap-body">수평인 곳에 주차하고 장착을 마친 뒤 보정합니다.</p><button class="ap-button ap-secondary" style="margin-top:16px" type="button" data-ap="calibrate">영점 보정 미리보기</button></div>
@@ -373,7 +374,7 @@ const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleD
   root.querySelectorAll('[data-tab]').forEach(n=>n.addEventListener('click',()=>{state.page=n.dataset.tab;render();persist();}));el('open-destination').addEventListener('click',()=>{state.page='destination';render();persist();});
   el('calibrate').addEventListener('click',()=>{el('settings-feedback').textContent='보정 완료 화면 예시 · 실제 센서 보정은 실행하지 않았습니다.';});
   // Wi-Fi list and signal keys (sent only to the device over BLE; never stored here)
-  let wifi=[],keyState={seoul:null,klid:null},devBusy=false;
+  let wifi=[],keyState={seoul:null,klid:null,its:null},devBusy=false;
   const setFb=(t,err=false)=>{const n=el('settings-feedback');n.textContent=t;n.dataset.error=String(err);};
   function renderWifi(){const ol=el('wifi-list');ol.replaceChildren();
     wifi.forEach((n,i)=>{const li=document.createElement('li'),name=document.createElement('span'),up=document.createElement('button'),down=document.createElement('button'),del=document.createElement('button');
@@ -382,10 +383,10 @@ const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleD
       up.disabled||=i===0;down.disabled||=i===wifi.length-1;li.append(name,up,down,del);ol.append(li);});
     if(!wifi.length){const li=document.createElement('li');li.textContent=ble.connected?'저장된 와이파이가 없습니다.':'기기를 연결하면 보입니다.';ol.append(li);}
     el('wifi-add').disabled=devBusy||!ble.connected||wifi.length>=5;el('keys-save').disabled=el('keys-clear').disabled=devBusy||!ble.connected;
-    const ks=v=>v===null?'—':v?'설정됨':'없음';el('key-seoul-state').textContent=ks(keyState.seoul);el('key-klid-state').textContent=ks(keyState.klid);}
+    const ks=v=>v===null?'—':v?'설정됨':'없음';el('key-seoul-state').textContent=ks(keyState.seoul);el('key-klid-state').textContent=ks(keyState.klid);el('key-its-state').textContent=ks(keyState.its);}
   async function dev(fn,okText){if(devBusy)return;devBusy=true;renderWifi();try{await fn();await loadDevice(true);if(okText)setFb(okText);}catch(e){setFb(e.message,true);}finally{devBusy=false;renderWifi();}}
-  async function loadDevice(inner=false){if(!ble.connected||!ble.request){wifi=[];keyState={seoul:null,klid:null};renderWifi();return;}
-    const run=async()=>{const l=await ble.request('wifi.list');wifi=(l.networks||[]).map(n=>({ssid:String(n.ssid),hasPassword:!!n.hasPassword}));const s=await ble.request('status.get');keyState={seoul:!!s.status?.keySeoul,klid:!!s.status?.keyKlid};setFb(s.status?.wifi?'지금 연결된 와이파이: '+s.status.wifi:'와이파이 목록을 불러왔습니다.');};
+  async function loadDevice(inner=false){if(!ble.connected||!ble.request){wifi=[];keyState={seoul:null,klid:null,its:null};renderWifi();return;}
+    const run=async()=>{const l=await ble.request('wifi.list');wifi=(l.networks||[]).map(n=>({ssid:String(n.ssid),hasPassword:!!n.hasPassword}));const s=await ble.request('status.get');keyState={seoul:!!s.status?.keySeoul,klid:!!s.status?.keyKlid,its:!!s.status?.keyIts};setFb(s.status?.wifi?'지금 연결된 와이파이: '+s.status.wifi:'와이파이 목록을 불러왔습니다.');};
     if(inner)return run();devBusy=true;renderWifi();try{await run();}catch(e){setFb(e.message,true);}finally{devBusy=false;renderWifi();}}
   const move=(from,to)=>dev(()=>ble.request('wifi.move',{from,to}),'순서를 바꿨습니다.');
   const removeNet=i=>{if(confirm(`'${wifi[i].ssid}'을(를) 기기에서 지울까요?`))dev(()=>ble.request('wifi.remove',{slot:i}),'지웠습니다.');};
@@ -393,9 +394,9 @@ const tripAdapters={mode:'live',resolver:new DirectRegionResolver(),ble:new BleD
     if(!ssid){setFb('와이파이 이름을 입력하세요.',true);return;}if(pass&&pass.length<8){setFb('비밀번호는 8자 이상입니다.',true);return;}
     const same=wifi.findIndex(n=>n.ssid===ssid),slot=same>=0?same:wifi.length;
     dev(async()=>{await ble.request('wifi.set',{slot,ssid,password:pass});el('wifi-ssid').value='';el('wifi-pass').value='';},same>=0?'비밀번호를 바꿨습니다.':'추가했습니다. 순서는 ↑↓로 바꾸세요.');});
-  el('keys-save').addEventListener('click',()=>{const f={},s=el('key-seoul').value.trim(),k=el('key-klid').value.trim();if(s)f.seoul=s;if(k)f.klid=k;
-    if(!s&&!k){setFb('저장할 키를 입력하세요.',true);return;}dev(async()=>{await ble.request('keys.set',f);el('key-seoul').value='';el('key-klid').value='';},'키를 기기에 저장했습니다.');});
-  el('keys-clear').addEventListener('click',()=>{if(confirm('기기에 저장된 신호등 키를 모두 지울까요?'))dev(()=>ble.request('keys.set',{seoul:'',klid:''}),'키를 지웠습니다.');});
+  el('keys-save').addEventListener('click',()=>{const f={},s=el('key-seoul').value.trim(),k=el('key-klid').value.trim(),t=el('key-its').value.trim();if(s)f.seoul=s;if(k)f.klid=k;if(t)f.its=t;
+    if(!s&&!k&&!t){setFb('저장할 키를 입력하세요.',true);return;}dev(async()=>{await ble.request('keys.set',f);el('key-seoul').value='';el('key-klid').value='';el('key-its').value='';},'키를 기기에 저장했습니다.');});
+  el('keys-clear').addEventListener('click',()=>{if(confirm('기기에 저장된 신호등·교통 키를 모두 지울까요?'))dev(()=>ble.request('keys.set',{seoul:'',klid:'',its:''}),'키를 지웠습니다.');});
   // Saved destinations: recent history (successful sends only) + favorites. Kept only in this phone's browser storage.
   const places=(()=>{const KEY=preview?'trip-bluefy-places-preview':'trip-bluefy-places-v1',MAX_RECENT=20,MAX_FAV=30;let mem=null,tab='favorites';
     const clean=p=>valid(p?.latitude,p?.longitude)?{latitude:p.latitude,longitude:p.longitude,fullCode:String(p.fullCode||'').slice(0,16),name:String(p.name||'목적지').slice(0,40),address:String(p.address||'').slice(0,200),input:String(p.input||'').slice(0,128),at:Number(p.at)||0}:null;
